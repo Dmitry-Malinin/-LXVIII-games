@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Игра Угадай число</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+  }
+  h1 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+  p {
+    font-size: 1.1em;
+  }
+  input[type="number"] {
+    width: 60px;
+    padding: 8px;
+    font-size: 1em;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    text-align: center;
+  }
+  button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 8px;
+    background-color: #4CAF50;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  button:hover {
+    background-color: #45a049;
+  }
+  #message {
+    margin-top: 15px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Угадай число от 1 до 20</h1>
+  <p>Попробуйте угадать число, которое я загадал!</p>
+  <input type="number" id="guessInput" min="1" max="20" />
+  <br/>
+  <button id="guessButton">Угадать</button>
+  <div id="message"></div>
+  <div id="continueSection" style="display:none;">
+    <p>Хотите сыграть еще раз?</p>
+    <button id="yesButton">Да</button>
+    <button id="noButton">Нет</button>
+  </div>
+</div>
+
+<script>
+  let secretNumber;
+  const messageDiv = document.getElementById('message');
+  const guessInput = document.getElementById('guessInput');
+  const guessButton = document.getElementById('guessButton');
+  const continueSection = document.getElementById('continueSection');
+  const yesButton = document.getElementById('yesButton');
+  const noButton = document.getElementById('noButton');
+
+  function newGame() {
+    secretNumber = Math.floor(Math.random() * 20) + 1;
+    messageDiv.textContent = '';
+    guessInput.value = '';
+    guessInput.disabled = false;
+    guessButton.disabled = false;
+    continueSection.style.display = 'none';
+  }
+
+  guessButton.addEventListener('click', () => {
+    const userGuess = parseInt(guessInput.value);
+    if (isNaN(userGuess) || userGuess < 1 || userGuess > 20) {
+      alert('Пожалуйста, введите число от 1 до 20.');
+      return;
+    }
+
+    if (userGuess === secretNumber) {
+      messageDiv.textContent = 'Красава, угадал!';
+    } else {
+      messageDiv.textContent = `Не угадал, правильный ответ: ${secretNumber}`;
+    }
+    endGame();
+  });
+
+  function endGame() {
+    guessInput.disabled = true;
+    guessButton.disabled = true;
+    continueSection.style.display = 'block';
+  }
+
+  document.getElementById('yesButton').addEventListener('click', () => {
+    newGame();
+  });
+
+  document.getElementById('noButton').addEventListener('click', () => {
+    messageDiv.textContent = 'Спасибо за игру!';
+    continueSection.style.display = 'none';
+  });
+
+  newGame();
+</script>
+
+</body>
+</html>
